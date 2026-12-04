@@ -1,4 +1,4 @@
-from transaction_utils import calculate_total, count_transactions
+from transaction_package import *
 
 transactions = [
     {"id": 1, "amount": 1000},
@@ -6,5 +6,7 @@ transactions = [
     {"id": 3, "amount": 1500}
 ]
 
-print("Total transactions amount:", calculate_total(transactions))
-print("Transaction count:", count_transactions(transactions))
+print("Total:", calculate_total(transactions))
+print("Average:", calculate_average(transactions))
+print("Transaction 1 valid:", validate_transaction(transactions[0]))
+print("All transactions valid:", validate_transactions(transactions))
