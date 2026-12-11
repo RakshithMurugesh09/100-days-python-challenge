@@ -1,4 +1,4 @@
-url = 'https://en.wikipedia.org/wiki/Main_Page'
+url = 'https://secure-retreat-92358.herokuapp.com/'
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -11,17 +11,17 @@ chrome_options.add_experimental_option("detach", True)
 driver = webdriver.Chrome(options=chrome_options)
 driver.get(url)
 
-# active_editor = driver.find_element(By.ID, "mwDA")
-# active_editor.click()
-#
-# all_portal = driver.find_element(By.LINK_TEXT, "Content portals")
-# all_portal.click()
-#
-# Human_activities = driver.find_element(By.LINK_TEXT, 'Human activities')
-# Human_activities.click()
+first_name = driver.find_element(By.NAME, "fName")
+first_name.click()
+first_name.send_keys("Rakshith")
 
-search_bar = driver.find_element(By.XPATH, '//*[@id="p-search"]/a/span[1]')
-search_bar.click()
+last_name = driver.find_element(By.NAME, "lName")
+last_name.click()
+last_name.send_keys("M")
 
-search = driver.find_element(By.NAME, 'search')
-search.send_keys('Python', Keys.ENTER)
+email = driver.find_element(By.NAME, "email")
+email.click()
+email.send_keys("rakshith.m09@gmail.com")
+
+button = driver.find_element(By.CSS_SELECTOR, ".btn-block")
+button.click()
